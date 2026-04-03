@@ -1,17 +1,13 @@
 Summary:	Small RSA key management package
 Summary(pl.UTF-8):	Mały pakiet do zarządzania kluczami RSA
 Name:		easy-rsa
-Version:	2.2.2
+Version:	3.2.6
 Release:	2
 License:	GPL v2
 Group:		Applications/Networking
-Source0:	https://github.com/OpenVPN/easy-rsa/archive/%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	040238338980617bc9c2df4274349593
-Patch0:		%{name}2.patch
-URL:		http://openvpn.net/easyrsa.html
-BuildRequires:	autoconf >= 2.59
-BuildRequires:	automake >= 1:1.9
-Requires:	grep
+Source0:	https://github.com/OpenVPN/easy-rsa/archive/v%{version}/%{name}-%{version}.tar.gz
+# Source0-md5:	e8b05eade5d70271da1c3405fae4c7a9
+URL:		https://github.com/OpenVPN/easy-rsa
 Requires:	openssl-tools
 BuildArch:	noarch
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
@@ -30,40 +26,26 @@ dystrybucji OpenVPN.
 
 %prep
 %setup -q
-%patch -P0 -p1
-
-%build
-%{__aclocal}
-%{__autoconf}
-%{__automake}
-%configure
-%{__make}
 
 %install
 rm -rf $RPM_BUILD_ROOT
-install -d $RPM_BUILD_ROOT{%{_sbindir},%{_sysconfdir}/easy-rsa/keys}
+install -d $RPM_BUILD_ROOT{%{_bindir},%{_datadir}/easy-rsa/x509-types,%{_sysconfdir}/easy-rsa}
 
-%{__make} install \
-	DESTDIR="$RPM_BUILD_ROOT"
-
-mv $RPM_BUILD_ROOT%{_datadir}/easy-rsa/openssl-1.0.0.cnf $RPM_BUILD_ROOT%{_sysconfdir}/easy-rsa/openssl.cnf
-rm $RPM_BUILD_ROOT%{_datadir}/easy-rsa/openssl-*.cnf
-mv $RPM_BUILD_ROOT%{_datadir}/easy-rsa/vars $RPM_BUILD_ROOT%{_sysconfdir}/easy-rsa/
-mv $RPM_BUILD_ROOT%{_datadir}/easy-rsa/pkitool $RPM_BUILD_ROOT%{_sbindir}
-
-%{__rm} -r $RPM_BUILD_ROOT%{_docdir}/%{name}
+install -p easyrsa3/easyrsa $RPM_BUILD_ROOT%{_bindir}/easyrsa
+cp -p easyrsa3/openssl-easyrsa.cnf $RPM_BUILD_ROOT%{_datadir}/easy-rsa/openssl-easyrsa.cnf
+cp -p easyrsa3/vars.example $RPM_BUILD_ROOT%{_datadir}/easy-rsa/vars.example
+cp -p easyrsa3/x509-types/* $RPM_BUILD_ROOT%{_datadir}/easy-rsa/x509-types
 
 %clean
 rm -rf $RPM_BUILD_ROOT
 
 %files
 %defattr(644,root,root,755)
-# note: COPYING contains general notes, not GPL text
-%doc COPYING README doc/README-2.0
+%doc COPYING.md ChangeLog README.md README.quickstart.md doc
 %dir %{_sysconfdir}/easy-rsa
-%attr(700,root,root) %dir %{_sysconfdir}/easy-rsa/keys
-%config(noreplace) %attr(640,root,root) %verify(not md5 mtime size) %{_sysconfdir}/easy-rsa/vars
-%config(noreplace) %attr(640,root,root) %verify(not md5 mtime size) %{_sysconfdir}/easy-rsa/openssl.cnf
-%attr(755,root,root) %{_sbindir}/pkitool
+%attr(755,root,root) %{_bindir}/easyrsa
 %dir %{_datadir}/easy-rsa
-%attr(755,root,root) %{_datadir}/easy-rsa/*
+%{_datadir}/easy-rsa/openssl-easyrsa.cnf
+%{_datadir}/easy-rsa/vars.example
+%dir %{_datadir}/easy-rsa/x509-types
+%{_datadir}/easy-rsa/x509-types/*
