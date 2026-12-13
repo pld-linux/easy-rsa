@@ -1,12 +1,12 @@
 Summary:	Small RSA key management package
 Summary(pl.UTF-8):	Mały pakiet do zarządzania kluczami RSA
 Name:		easy-rsa
-Version:	3.2.6
-Release:	3
+Version:	3.2.7
+Release:	1
 License:	GPL v2
 Group:		Applications/Networking
 Source0:	https://github.com/OpenVPN/easy-rsa/releases/download/v%{version}/EasyRSA-%{version}.tgz
-# Source0-md5:	97a54d10bbdde2ace580fe54882f3719
+# Source0-md5:	a26a4df8a4da0173ff05810535950f1e
 URL:		https://github.com/OpenVPN/easy-rsa
 Requires:	awk
 Requires:	coreutils
